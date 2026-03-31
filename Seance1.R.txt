@@ -1,0 +1,107 @@
+Seance1.R
+
+TS = evolution au cours du temps, pour faire un etude 
+
+
+Crime=read.csv(file=file.choose())
+
+View(Crime)
+str(Crime)
+
+Crime1 = data.frame(Date=Crime$Date, Arret=Crime$Arret ...)
+
+str(Crime1)
+
+sum(Crime1$Date=="") #313
+sum(Crime1$Arret=="") #313
+
+#remplace par NA
+
+#install the package run : install.packagees("tidyr")
+library(tidyr)
+
+Crime1$Date[which(Crime1$Date=="")]=NA
+Crime1$Arret[which(Crime1$Arret=="")]=NA
+
+Crime2=drop_na(Crime1)
+na.fail(Crime2)
+
+#Transformation deds donnees
+#Transformer Arret
+#arret (True/False) -> Valeurs  
+Crime2$Arret =as.numeric(Crime2$Arrte=="false) # 1 == false
+str(Crime2)
+#change date of type date
+Crime2$Date=as.Date(Crime2$Date,format="%m/%d/%Y")
+str(crime2)
+summary(Crime2)
+#regrouper les dates pour regrouper le nombre des arrets de cette date 
+#on creer une nouvelle variable,ArretTotal qui decrit le nb total des arrets par ce jour 
+install.packages("dplyr")
+library(dplyr)
+Crime3=Crime2%>%group_by(Date=Crime2$Date)%>%summarize(ArretTotal=n())
+view(Crime3)
+
+#Creation d"une serie TEmporelle
+#on a 3 extentions
+# Extenseion 1 xts
+#verifier si une serie temporelle
+
+plot.ts(Crime3$ArretToal)
+install.packages("xts")
+library(xts)
+Crime.TS=xts(Crime3$ArretTotal, orde.by=Crime3$Date)
+class(Crime.TS)
+plot(Crime.TS)
+#prendre une partie de la serie ou extraction 
+
+Part1=window(Crime.TS,start="  ",end="")
+                            |put as shown in the dataset
+#de 23/05/2002 -------> 27-8-2004
+Part1=window(Crime.TS,start="2002-05-23",end="2004-08-27")
+plot(Part1)
+
+# Extention 2 zoo
+install.packages("zoo")
+library(zoo)
+
+Crime.TS1=zoo(Crime3$ArretTotal, orde.by=Crime3$Date)
+plot(Crime.TS1)
+
+#window works with same principle 
+
+#apres ( aggregation, 
+aggregation = de par jour -> par semaine ou annuel 
+
+#finalemetn maintenant
+#aggregation = rgroupement par mois trimestre semester ...
+
+#zoo et xts meme cmd
+
+Crime.Day=apply.daily(Crime.TS, mean)
+plot(Crime.Day) #nthn changed bcz already by day
+
+Crime.Week=apply.weekly(Crime.TS,mean)
+plot(Crime.Week)
+
+Crime.Month=apply.monthly(Crime.TS,sum)
+plot(Crime.Month)
+
+#par trimestre 
+Crime.trimestre=apply.quarterly(Crime.TS,max)
+
+yearly par annee
+
+
+
+
+
+
+
+
+
+
+
+
+
+
